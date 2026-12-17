@@ -17,6 +17,8 @@ ASSETS = ROOT / "assets"
 PAPER = "#fbf8f2"
 INK = "#2d372f"
 WINE = "#713c49"
+BRAND_INK = "#1b332a"
+BRAND_CLAY = "#a04730"
 LENGTHS = {"Короткая": "Короткая стрижка", "Средняя": "Средняя длина", "Длинная": "Длинные волосы"}
 LANCZOS = Image.Resampling.LANCZOS
 
@@ -58,7 +60,7 @@ def paste_mark(image, mark, bounds):
     image.paste(scaled, (x, y), scaled)
 
 
-def render_cover(product, mark):
+def render_cover(product, mark, logo):
     store = product is None
     source = ASSETS / "img" / "project.webp" if store else ROOT / product["image"]
     with Image.open(source) as original:
@@ -67,9 +69,11 @@ def render_cover(product, mark):
     cover = Image.new("RGB", (1200, 630), PAPER)
     cover.paste(portrait, (700, 0))
     draw = ImageDraw.Draw(cover)
-    paste_mark(cover, mark, (51, 33, 88, 88))
-    lettering(draw, "Организация «Великан»" if store else "Лавка Великана",
-              158, 86, 29, weight=650, color=WINE)
+    if store:
+        paste_mark(cover, mark, (51, 33, 88, 88))
+        lettering(draw, "Организация «Великан»", 158, 86, 29, weight=650, color=BRAND_INK)
+    else:
+        paste_mark(cover, logo, (55, 33, 423, 88))
 
     title = ["Лавка", "Великана"] if store else short_name(product)
     kicker = "БЛАГОТВОРИТЕЛЬНЫЙ МАГАЗИН" if store else "НАТУРАЛЬНЫЙ ПАРИК"
@@ -81,7 +85,8 @@ def render_cover(product, mark):
     for i, line in enumerate(title):
         y += int(title_size * (.93 if i else 1.04))
         face = "cormorant-italic" if store and i == 1 else "cormorant"
-        lettering(draw, line, 56, y, title_size, face)
+        color = (BRAND_INK, BRAND_CLAY)[i] if store else INK
+        lettering(draw, line, 56, y, title_size, face, color=color)
     if store:
         desc = ["Готовые модели и парики", "по индивидуальным меркам"]
     else:
@@ -103,9 +108,11 @@ def main():
     output.mkdir(exist_ok=True)
     with Image.open(ASSETS / "brand" / "mark-512.png") as source:
         mark = source.convert("RGBA")
+    with Image.open(ASSETS / "brand" / "logo.png") as source:
+        logo = source.convert("RGBA")
     for product in [None, *products]:
         name = str(product["productId"]) if product else "store"
-        render_cover(product, mark).save(output / f"{name}.png", optimize=True)
+        render_cover(product, mark, logo).save(output / f"{name}.png", optimize=True)
     icon = Image.new("RGB", (128, 128), PAPER)
     paste_mark(icon, mark, (5, 5, 118, 118))
     icon.save(ASSETS / "img" / "favicon.png", optimize=True)

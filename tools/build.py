@@ -37,8 +37,14 @@ shapes = {
 def icon(name):
     return f'<svg class="lv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{shapes[name]}</svg>'
 
+def versioned_asset(filename):
+    version = sha256((site/'assets'/filename).read_bytes()).hexdigest()[:8]
+    return f'assets/{filename}?v={version}'
+
 def brand(home):
-    return f'<a class="lv-brand" href="{home}" aria-label="Лавка Великана — главная"><img src="assets/brand/logo.svg" alt="Лавка Великана" width="184" height="52"></a>'
+    return (f'<a class="lv-brand" href="{home}" aria-label="Лавка Великана — главная">'
+            f'<img src="{versioned_asset("brand/mark.svg")}" alt="" width="47" height="46">'
+            '<span>Лавка <em>Великана</em></span></a>')
 
 def header(base, path):
     home = base + 'index.html'
@@ -117,7 +123,7 @@ def write_page(path,title,description,body):
     canonical_tag = '' if path == '404' else f'<link rel="canonical" href="{canonical}">'
     is_detail=path.startswith('catalog/item/')
     product=next((p for p in products if 'catalog/item/'+p['id']==path),None)
-    thumb=pages+(f'assets/og/{product["productId"]}.png' if product else 'assets/og/store.png')+'?v=2'
+    thumb=pages+versioned_asset(f'og/{product["productId"]}.png' if product else 'og/store.png')
     css = ['fonts','shop']
     js = ['shop','cart']
     if path == basket_path:
@@ -131,8 +137,7 @@ def write_page(path,title,description,body):
     if path in ('onas','dostavka','kontakty','404'):
         css.append('info')
     def asset_url(filename):
-        version = sha256((site/'assets'/filename).read_bytes()).hexdigest()[:8]
-        return f'{base}assets/{filename}?v={version}'
+        return base+versioned_asset(filename)
     headcss=''.join(f'<link rel="stylesheet" href="{asset_url(name+".css")}">' for name in css)
     scripts=''.join(f'<script defer src="{asset_url(name+".js")}"></script>' for name in js)
     schema = {
@@ -147,7 +152,7 @@ def write_page(path,title,description,body):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Лавка Великана"><meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{thumb}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{escape(title,quote=True)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title,quote=True)}"><meta name="twitter:description" content="{escape(description,quote=True)}"><meta name="twitter:image" content="{thumb}">
-<link rel="icon" href="{base}assets/img/favicon.png?v=2"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>{headcss}{scripts}</head>
+<link rel="icon" type="image/png" sizes="128x128" href="{asset_url('img/favicon.png')}"><link rel="icon" type="image/svg+xml" href="{asset_url('brand/mark.svg')}"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>{headcss}{scripts}</head>
 <body class="lv-page"><div class="lavka" data-site-root="{base or './'}">{inner}</div><script id="lv-cart-data" type="application/json">{cart_json}</script></body></html>'''
     dst = site / '404.html' if path == '404' else site / path / 'index.html'
     dst.parent.mkdir(parents=True,exist_ok=True)

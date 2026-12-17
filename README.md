@@ -12,19 +12,13 @@
 
 ## Дизайн и изображения
 
-Магазин продолжает серию сайтов «Великана» шрифтами Cormorant и Manrope. Для лавки создан собственный бордовый знак: буква «Л», нижний штрих которой напоминает прядь волос. Знак используется в шапке, подвале, иконке вкладки и обложках для соцсетей. Лицензии шрифтов лежат в `assets/fonts/`.
+Магазин продолжает серию сайтов «Великана» шрифтами Cormorant и Manrope. Логотип оформлен в стиле «Доброго парика». Терракотовые линии образуют букву «Л» и напоминают прядь волос. В шапке и подвале рядом со знаком стоит название магазина, набранное шрифтом Cormorant 600. Слово «Лавка» тёмно-зелёное, «Великана» выделено терракотовым курсивом. Знак также используется в иконке вкладки и на обложках для соцсетей. Лицензии шрифтов лежат в `assets/fonts/`.
 
 ![Логотип Лавки Великана](assets/brand/logo.svg)
 
 Полный логотип можно скачать в [SVG](assets/brand/logo.svg) и [PNG с прозрачным фоном](assets/brand/logo.png). Отдельный знак доступен в [векторе](assets/brand/mark.svg) и [PNG 512 × 512](assets/brand/mark-512.png). В векторном оригинале надпись переведена в кривые.
 
-<details><summary>Эскиз и подготовка нового знака</summary>
-
-Первоначальный эскиз создан встроенным ImageGen. Для векторного оригинала контур заново построен кубическими кривыми Безье и окрашен в #713c49. Запрос для эскиза приведён ниже.
-
-Logo-brand: create a single bespoke flat logo symbol for a humane, high-quality Russian charitable natural wig atelier named Лавка Великана. Draw a compact, confident calligraphic Cyrillic Л (Lambda silhouette), integrated with a single flowing strand of hair. Two sculpted curved ribbon legs meet at a narrow elegant apex, with a distinctive open wave at the base like a strand of hair, interior white counters. The Cyrillic letter Л must be immediately apparent. Strong 1960s atelier monogram, modern simplification, varied thicks and thins, gracefully asymmetric balance, confident optical weight, visibly fresh and personal. Completely flat solid black silhouette on pure white background so the contours can be traced and recolored to deep wine. Center one large symbol within square canvas, generous margin. Deliver only the symbol, no words, no additional letters or icons, no samples, no decorative frames, no 3D, no drop shadow, no gradients, no mockup, no trademark symbol. Keep it crisp and simple enough to work at 24 pixels.
-
-</details>
+Новый контур построен вручную кривыми Безье. Он сохраняет мотив буквы «Л» и пряди волос из первоначального эскиза ImageGen. При замене знака и надписи сначала обновите файлы SVG и PNG в `assets/brand/`. Затем запустите `python -B tools/build_covers.py` для обновления десяти обложек и иконки PNG. Генератору нужен Pillow с поддержкой шрифтов WOFF2. Команда `python -B tools/build.py` пересоберёт страницы с новыми ссылками на файлы.
 
 Фотографии каждой модели находятся в `assets/products/`. В [catalog-data.json](catalog-data.json) для каждой сохранены адрес исходной карточки и ссылки на фотографии. Иллюстрации для социальных сетей собраны из этих снимков и кадра проекта. Файл `assets/img/project.webp` — кадр из [ролика «Доброго парика»](https://добрыйпарик.рф/wp-content/uploads/2023/12/var-2.mp4).
 

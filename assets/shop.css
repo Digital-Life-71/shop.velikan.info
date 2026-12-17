@@ -29,8 +29,22 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
 .lv-reach span { color: #eee9dc; }
 .lv-header { border-bottom: 1px solid var(--lv-line); }
 .lv-head-inner { min-height: 84px; justify-content: space-between; gap: 28px; }
-.lv-brand { flex: none; width: 184px; max-width: 100%; }
-.lv-brand img { display: block; width: 100%; height: auto; }
+.lavka .lv-brand {
+  flex: none;
+  width: fit-content;
+  gap: .27em;
+  color: #1b332a;
+  font: 600 clamp(1.8rem, 2.5vw, 2.6rem)/1 Cormorant, Georgia, serif;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.lv-brand img { display: block; width: 47px; height: auto; }
+.lv-brand em { color: #a04730; }
+@media (prefers-reduced-motion: no-preference) {
+  .lv-brand img { transition: transform .3s; }
+  .lv-brand:is(:hover, :focus-visible) img { transform: rotate(-6deg) scale(1.06); }
+}
 .lv-nav { gap: clamp(17px, 2.35vw, 47px); font-size: 13px; font-weight: 660; }
 .lv-nav a, .lv-foot-grid a, .lv-reach a, .lv-org { text-underline-offset: 4px; }
 .lv-nav a:hover, .lv-foot-grid a:hover, .lv-reach a:hover, .lv-org:hover { text-decoration: underline; }
@@ -121,13 +135,18 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
 @media (max-width: 1000px) {
   .lv-head-inner { gap: 16px; min-height: 72px; }
   .lv-nav { gap: 15px; font-size: 12px; }
-  .lv-brand { width: 166px; }
+  .lavka .lv-brand { font-size: clamp(1.42rem, 2.9vw, 1.8rem); }
+  .lv-brand img { width: 38px; }
   .lv-actions { gap: 5px; }
   .lv-cover { min-height: 365px; }
   .lv-hero-copy { padding: 35px 25px; }
   .lv-hero h1 { font-size: clamp(52px,7.15vw,76px); }
   .lv-services a { gap: 9px; }
   .lv-services i { display: none; }
+}
+@media (min-width: 781px) and (max-width: 835px) {
+  .lv-head-inner .lv-brand span { line-height: .9; }
+  .lv-head-inner .lv-brand em { display: block; }
 }
 @media (max-width: 780px) {
   .lv-wrap { width: calc(100% - 36px); }
@@ -136,6 +155,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
   .lv-mobile nav a { display: block; padding: 10px 6px; }
   .lv-nav, .lv-account, .lv-reach span { display: none; }
   .lv-head-inner { position: relative; }
+  .lavka .lv-brand { font-size: clamp(1.4rem, 6.3vw, 1.75rem); }
+  .lv-brand img { width: 34px; }
   .lv-hero-wrap { padding-top: 16px; }
   .lv-hero { grid-template-columns: 53% 47%; }
   .lv-services { padding-block: 17px; }
@@ -186,7 +207,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
   .lv-kicker { font-size: 9px; gap: 8px; }
   .lv-kicker span { width: 21px; }
   .lv-foot-grid { gap: 24px 16px; padding-block: 28px; }
-  .lv-foot-grid .lv-brand { max-width: 100%; }
+  .lv-foot-grid .lv-brand span { line-height: .9; }
+  .lv-foot-grid .lv-brand em { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -194,6 +216,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
 }
 @media (max-width: 360px) {
   .lv-head-inner { gap: 8px; }
-  .lv-brand { width: 150px; }
   .lv-hero h1 { font-size: 46px; }
 }
