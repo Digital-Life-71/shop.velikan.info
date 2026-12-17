@@ -29,8 +29,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
 .lv-reach span { color: #eee9dc; }
 .lv-header { border-bottom: 1px solid var(--lv-line); }
 .lv-head-inner { min-height: 84px; justify-content: space-between; gap: 28px; }
-.lv-brand { flex: none; gap: 10px; font: 600 31px/.95 Cormorant, Georgia, serif; letter-spacing: -.045em; }
-.lv-brand img { width: 60px; height: auto; mix-blend-mode: multiply; }
+.lv-brand { flex: none; width: 184px; max-width: 100%; }
+.lv-brand img { display: block; width: 100%; height: auto; }
 .lv-nav { gap: clamp(17px, 2.35vw, 47px); font-size: 13px; font-weight: 660; }
 .lv-nav a, .lv-foot-grid a, .lv-reach a, .lv-org { text-underline-offset: 4px; }
 .lv-nav a:hover, .lv-foot-grid a:hover, .lv-reach a:hover, .lv-org:hover { text-decoration: underline; }
@@ -38,6 +38,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
 .lv-account, .lv-mobile summary { display: grid; place-items: center; width: 40px; height: 42px; }
 .lv-basket { border: 1px solid #b7b6a8; border-radius: 100px; padding: 10px 18px; gap: 8px; font-size: 13px; font-weight: 700; }
 .lv-basket:hover, .lv-account:hover { color: var(--lv-wine); }
+.lv-basket { position: relative; }
+.lv-basket [data-cart-count] { display: inline-grid; place-content: center; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 14px; color: white; background: var(--lv-wine); font: 750 11px/1 Manrope, sans-serif; }
+.lv-cart-notice { position: fixed; z-index: 50; bottom: max(20px, env(safe-area-inset-bottom)); right: 20px; max-width: calc(100% - 40px); padding: 14px 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 15px; background: #384238; color: white; border-radius: 8px; box-shadow: 0 8px 24px #232b2730; font-size: 13px; }
+.lavka .lv-cart-notice a { text-decoration: underline; text-underline-offset: 3px; }
+.lv-cart-notice button { color: inherit; border: 0; background: transparent; padding: 2px 8px; font: 24px/1 Manrope, sans-serif; }
+.lv-order-manual { width: 100%; min-height: 110px; font: 14px Manrope, sans-serif; }
 .lv-mobile { display: none; }
 .lv-mobile summary { list-style: none; }
 .lv-mobile summary::-webkit-details-marker { display: none; }
@@ -112,8 +118,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
 @media (max-width: 1000px) {
   .lv-head-inner { gap: 16px; min-height: 72px; }
   .lv-nav { gap: 15px; font-size: 12px; }
-  .lv-brand { font-size: 26px; gap: 6px; }
-  .lv-brand img { width: 48px; }
+  .lv-brand { width: 166px; }
   .lv-actions { gap: 5px; }
   .lv-cover { min-height: 365px; }
   .lv-hero-copy { padding: 35px 25px; }
@@ -145,6 +150,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
   .lv-head-inner { min-height: 61px; }
   .lv-basket { padding: 8px 10px; border: 0; }
   .lv-basket span { display: none; }
+  .lv-basket [data-cart-count] { position: absolute; top: -2px; right: -2px; height: 17px; min-width: 17px; font-size: 9px; padding-inline: 3px; }
   .lv-mobile summary { width: 36px; }
   .lv-hero { grid-template-columns: 1fr; }
   .lv-hero-copy { padding: 31px 22px 26px; }
@@ -177,7 +183,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
   .lv-kicker { font-size: 9px; gap: 8px; }
   .lv-kicker span { width: 21px; }
   .lv-foot-grid { gap: 24px 16px; padding-block: 28px; }
-  .lv-foot-grid .lv-brand { flex-wrap: wrap; }
+  .lv-foot-grid .lv-brand { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -185,7 +191,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
 }
 @media (max-width: 360px) {
   .lv-head-inner { gap: 8px; }
-  .lv-brand { font-size: 24px; }
-  .lv-brand img { width: 40px; }
+  .lv-brand { width: 150px; }
   .lv-hero h1 { font-size: 46px; }
 }

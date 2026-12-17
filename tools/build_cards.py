@@ -57,7 +57,11 @@ def _card(product):
       </div>
       <p class="lv-card-meta">{description}</p>
       <h3 class="lv-card-name"><a class="lv-card-link" href="{link}" aria-label="{full_name}">{title}</a></h3>
-      <span class="lv-card-price model-price">{price}</span>
+      <div class="lv-card-purchase">
+        <span class="lv-card-price model-price">{price}</span>
+        <button type="button" class="lv-card-add" data-add-to-cart="{int(product['productId'])}"
+            aria-label="В корзину — {full_name}">В корзину</button>
+      </div>
       <div hidden class="lv-card-source">
         <div class="lv-card-photos">{photos}</div>
         <dl class="lv-card-specs">{rows}</dl>
@@ -89,7 +93,12 @@ def gen_dialog():
           <h2 id="lv-gallery-name" class="lv-card-heading"></h2>
           <p class="lv-card-dialog-price"></p>
           <dl class="lv-card-characteristics"></dl>
-          <a class="lv-card-shop">Открыть карточку товара <span aria-hidden="true">↗</span></a>
+          <div class="lv-card-actions">
+            <button type="button" class="lv-card-add" data-add-to-cart="">В корзину</button>
+            <a class="lv-card-basket-link" data-cart-dialog-link hidden>Перейти в корзину</a>
+            <a class="lv-card-shop">Открыть карточку товара <span aria-hidden="true">↗</span></a>
+          </div>
+          <span data-cart-dialog-status role="status" class="lv-sr"></span>
         </div>
       </div>
     </dialog>'''

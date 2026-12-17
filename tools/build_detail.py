@@ -57,7 +57,11 @@ def build_detail(write_page, products):
               <h1 id="lv-detail-heading">{name}</h1>
               <p class="lv-detail-length">{length_label} <span aria-hidden="true">·</span> {size} см{f" · {escape(shade)}" if shade else ""}</p>
               <p class="lv-detail-price"><data value="{product["price"]}">{price} ₽</data></p>
-              <a class="lv-detail-buy" href="{escape(product["url"])}">Оформить в магазине <span aria-hidden="true">↗</span></a>
+              <div class="lv-detail-cart-actions">
+                <button class="lv-detail-buy" type="button" data-add-to-cart="{int(product['productId'])}">В корзину</button>
+                <a class="lv-detail-cart-link" href="../../../personalnyyrazdel/korzina/index.html">Перейти в корзину</a>
+              </div>
+              <a class="lv-detail-store" href="{escape(product["url"])}">Карточка в действующем магазине <span aria-hidden="true">↗</span></a>
               <h2 class="lv-detail-subtitle">Характеристики</h2>
               <dl class="lv-detail-specs">{"".join(descriptions)}</dl>
             </section>

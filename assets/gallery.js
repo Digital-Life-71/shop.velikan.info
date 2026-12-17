@@ -9,6 +9,7 @@
     const image = dialog.querySelector('.lv-card-large');
     const count = dialog.querySelector('.lv-card-count');
     const shopLink = dialog.querySelector('.lv-card-shop');
+    const cartButton = dialog.querySelector('.lv-card-add');
     const name = dialog.querySelector('.lv-card-heading');
     let slides = [];
     let current = 0;
@@ -26,6 +27,11 @@
       slides = Array.from(card.querySelectorAll('.lv-card-photos a'), a => a.href);
       if (!slides.length) return;
       const link = card.querySelector('.lv-card-link');
+      const cardButton = card.querySelector('.lv-card-add');
+      dialog.querySelector('[data-cart-dialog-status]').textContent = '';
+      dialog.querySelector('[data-cart-dialog-link]').hidden = true;
+      cartButton.dataset.addToCart = cardButton.dataset.addToCart;
+      cartButton.setAttribute('aria-label', cardButton.getAttribute('aria-label'));
       const price = card.querySelector('.model-price')?.textContent.trim() || '';
       const dialogPrice = dialog.querySelector('.lv-card-dialog-price');
       dialogPrice.textContent = price;

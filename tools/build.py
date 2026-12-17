@@ -1,10 +1,12 @@
 """Render the static GitHub Pages preview from the public shop catalogue."""
 from pathlib import Path
 from html import escape
+from hashlib import sha256
 import json
 import re
 
 from build_cards import gen_cards, gen_dialog
+from build_cart import cart_body
 from build_detail import build_detail
 from build_info import build_info
 
@@ -13,9 +15,11 @@ live = 'https://shop.velikan.info/'
 pages = 'https://digital-life-71.github.io/shop.velikan.info/'
 order = live + 'personalnyyrazdel/zayavka_na_parik/'
 own = live + 'personalnyyrazdel/parik_svoi_volos/'
-basket = live + 'personalnyyrazdel/korzina/'
+basket_path = 'personalnyyrazdel/korzina'
 account = live + 'personalnyyrazdel/'
 products = json.loads((site / 'catalog-data.json').read_text(encoding='utf-8-sig'))
+cart_items = [{k:p[k] for k in ('productId','id','name','title','price','image','length')} for p in products]
+cart_json = json.dumps(cart_items,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 shapes = {
     'heart': '<path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1.1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
     'bag': '<path d="M5.5 7.5h13l1 13h-15z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
@@ -34,7 +38,7 @@ def icon(name):
     return f'<svg class="lv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{shapes[name]}</svg>'
 
 def brand(home):
-    return f'<a class="lv-brand" href="{home}" aria-label="Лавка Великана — главная"><img src="assets/img/shop-mark.webp" alt="" width="180" height="117"><span>Лавка Великана</span></a>'
+    return f'<a class="lv-brand" href="{home}" aria-label="Лавка Великана — главная"><img src="assets/brand/logo.svg" alt="Лавка Великана" width="184" height="52"></a>'
 
 def header(base, path):
     home = base + 'index.html'
@@ -53,7 +57,7 @@ def header(base, path):
     <header class="lv-header"><div class="lv-wrap lv-head-inner">
       {brand(home)}<nav aria-label="Основное меню" class="lv-nav">{nav}</nav>
       <div class="lv-actions"><a href="{account}" class="lv-account" aria-label="Личный кабинет">{icon('user')}</a>
-      <a class="lv-basket" href="{basket}" aria-label="Корзина">{icon('bag')}<span>Корзина</span></a>
+      <a class="lv-basket" data-cart-link href="{base}{basket_path}/index.html" aria-label="Корзина">{icon('bag')}<span>Корзина</span><b data-cart-count hidden>0</b></a>
       <details class="lv-mobile"><summary aria-label="Меню магазина">{icon('menu')}</summary>
       <nav aria-label="Мобильное меню">{nav}<a href="{base}kontakty/index.html">Контакты</a><a href="{account}">Личный кабинет</a></nav>
       </details></div>
@@ -104,7 +108,8 @@ def write_page(path,title,description,body):
     # The same catalogue fragment is present at the homepage and both catalogue URLs.
     if path in ('catalog', 'catalog/meditsinskie_tovary'):
         body = body.replace('href="catalog/item/', f'href="{base}catalog/item/')
-    inner = header(base,path) + f'<main id="lv-content">{body}</main>' + footer(base)
+    notice = f'''<div class="lv-cart-notice" data-cart-notice hidden><span data-cart-feedback></span><a href="{base}{basket_path}/index.html">Перейти в корзину</a><button type="button" data-dismiss-notice aria-label="Закрыть уведомление">×</button></div><span class="lv-sr" role="status" aria-atomic="true" data-cart-live></span>'''
+    inner = header(base,path) + f'<main id="lv-content">{body}</main>' + footer(base) + notice
     inner = re.sub(r'((?:href|src|srcset|poster)=")assets/',r'\g<1>'+base+'assets/',inner)
     inner = re.sub(r'(,\s*)assets/',r'\g<1>'+base+'assets/',inner)
     url = pages + ('404.html' if path == '404' else path+'/' if path else '')
@@ -112,9 +117,11 @@ def write_page(path,title,description,body):
     canonical_tag = '' if path == '404' else f'<link rel="canonical" href="{canonical}">'
     is_detail=path.startswith('catalog/item/')
     product=next((p for p in products if 'catalog/item/'+p['id']==path),None)
-    thumb=pages+(f'assets/og/{product["productId"]}.png' if product else 'assets/og/store.png')
+    thumb=pages+(f'assets/og/{product["productId"]}.png' if product else 'assets/og/store.png')+'?v=2'
     css = ['fonts','shop']
-    js = ['shop']
+    js = ['shop','cart']
+    if path == basket_path:
+        css.append('cart')
     if not path or path.startswith('catalog') and not is_detail:
         css.append('gallery')
         js.insert(0,'gallery')
@@ -123,8 +130,11 @@ def write_page(path,title,description,body):
         js.append('detail')
     if path in ('onas','dostavka','kontakty','404'):
         css.append('info')
-    headcss=''.join(f'<link rel="stylesheet" href="{base}assets/{name}.css">' for name in css)
-    scripts=''.join(f'<script defer src="{base}assets/{name}.js"></script>' for name in js)
+    def asset_url(filename):
+        version = sha256((site/'assets'/filename).read_bytes()).hexdigest()[:8]
+        return f'{base}assets/{filename}?v={version}'
+    headcss=''.join(f'<link rel="stylesheet" href="{asset_url(name+".css")}">' for name in css)
+    scripts=''.join(f'<script defer src="{asset_url(name+".js")}"></script>' for name in js)
     schema = {
         '@context':'https://schema.org','@type':'WebPage','inLanguage':'ru','url':url,
         'name':title,'description':description,
@@ -137,8 +147,8 @@ def write_page(path,title,description,body):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Лавка Великана"><meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{thumb}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{escape(title,quote=True)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title,quote=True)}"><meta name="twitter:description" content="{escape(description,quote=True)}"><meta name="twitter:image" content="{thumb}">
-<link rel="icon" href="{base}assets/img/favicon.png"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>{headcss}{scripts}</head>
-<body class="lv-page"><div class="lavka">{inner}</div></body></html>'''
+<link rel="icon" href="{base}assets/img/favicon.png?v=2"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>{headcss}{scripts}</head>
+<body class="lv-page"><div class="lavka" data-site-root="{base or './'}">{inner}</div><script id="lv-cart-data" type="application/json">{cart_json}</script></body></html>'''
     dst = site / '404.html' if path == '404' else site / path / 'index.html'
     dst.parent.mkdir(parents=True,exist_ok=True)
     dst.write_text('\n'.join(line.rstrip() for line in document.splitlines())+'\n', encoding='utf-8', newline='\n')
@@ -149,6 +159,7 @@ if __name__ == '__main__':
         write_page(path,'Каталог париков — Лавка Великана','Девять моделей натуральных париков. Выберите длину, сравните фотографии и характеристики.',catalogue(True))
     build_detail(write_page,products)
     build_info(write_page)
+    write_page(basket_path,'Корзина — Лавка Великана','Выбранные модели, количество, стоимость и письмо с заказом в магазин.',cart_body())
     # Pages serves this document for missing URLs at any depth.
     missing = '<section class="lv-info"><header class="lvi-heading"><h1>Страница не найдена</h1><p>Откройте каталог, чтобы выбрать модель парика.</p><a class="lv-button" href="catalog/index.html">К моделям</a></header></section>'
     write_page('404', 'Страница не найдена — Лавка Великана','Вернуться в каталог магазина.',missing.replace('href="catalog/',f'href="{pages}catalog/'))

@@ -28,8 +28,8 @@ DELIVERY = """
           <p class="lvi-note">Сроки ориентировочные. Уточнить дату получения конкретного заказа можно у магазина.</p>
         </section>
         <section class="lvi-entry"><h2>Оплата картой</h2>
-          <p>Магазин принимает банковские карты через платёжный сервис ЮMoney. Выберите модель, добавьте её в корзину и перейдите к оформлению.</p>
-          <a class="lvi-link" href="https://shop.velikan.info/personalnyyrazdel/korzina/">Перейти в корзину <span aria-hidden="true">↗</span></a>
+          <p>Магазин принимает банковские карты через ЮMoney. В этой витрине можно собрать заказ и отправить его магазину письмом, чтобы согласовать наличие, доставку и оплату.</p>
+          <a class="lvi-link" href="../personalnyyrazdel/korzina/index.html">Перейти в корзину <span aria-hidden="true">→</span></a>
         </section>
       </div>
       <aside class="lvi-panel">
