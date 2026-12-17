@@ -114,6 +114,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 18px; }
 .lv-foot-grid h2 { font: 700 13px Manrope,Arial,sans-serif; margin: 0 0 12px; }
 .lv-foot-grid > div > a:not(.lv-brand), .lv-foot-grid p { display: block; width: fit-content; font-size: 12px; margin: 6px 0; }
 .lv-foot-grid p { margin-block: 12px; }
+.lv-credit { border-top: 1px solid var(--lv-line); margin-block: 0; padding-block: 14px; color: var(--lv-muted); font-size: 12px; }
+.lv-footer .lv-credit a { color: var(--lv-wine); text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 1850px) { .lv-cover { min-height: 535px; } }
 @media (max-width: 1000px) {
   .lv-head-inner { gap: 16px; min-height: 72px; }
