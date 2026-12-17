@@ -1,0 +1,298 @@
+[
+  {
+    "id": "model_kudryavyy_srednyaya_dlina",
+    "productId": "376",
+    "title": "Модель «Кудрявый» средняя длина",
+    "name": "Кудрявый",
+    "length": "Средняя",
+    "price": 50000,
+    "url": "https://shop.velikan.info/catalog/item/model_kudryavyy_srednyaya_dlina/",
+    "image": "assets/products/376-1.webp",
+    "images": [
+      "assets/products/376-1.webp",
+      "assets/products/376-2.webp"
+    ],
+    "sourceImages": [
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/e66/e66bd22b7f8b373481b699cca8a97097/photo_2025-11-25_11-30-22.jpg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/ee4/ee42b959be3395311e4d3ebb860672cb/photo_2025-11-25_11-30-22-2.jpg"
+    ],
+    "specs": {
+      "Медицинский парик": "индивидуальный, необходима стрижка. Возможна челка",
+      "Волосы": "натуральные донорские волосы, кудрявые",
+      "Материал": "сетка гипоаллергенная",
+      "Имитация кожи головы": "макушка",
+      "Наличие регулировки": "да",
+      "Длина волос": "35-40",
+      "Размеры в наличии": "S (53/33,5/34,5)",
+      "Цвета в наличии": "блонд"
+    }
+  },
+  {
+    "id": "zagotovka_pod_individualnuyu_korotkuyu_strizhku",
+    "productId": "372",
+    "title": "Заготовка под индивидуальную короткую стрижку",
+    "name": "Основа под стрижку",
+    "length": "Короткая",
+    "price": 25000,
+    "url": "https://shop.velikan.info/catalog/item/zagotovka_pod_individualnuyu_korotkuyu_strizhku/",
+    "image": "assets/products/372-1.webp",
+    "images": [
+      "assets/products/372-1.webp",
+      "assets/products/372-2.webp",
+      "assets/products/372-3.webp"
+    ],
+    "sourceImages": [
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/d18/d18ac0709bda5a99a15bc3f5e5af91e1/2-3.png",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/887/8873bc20a25b2fd4611c98056474fe4c/2-1.png",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/d37/d378e1060a05ce0d8173ef454a6be103/2-2.png"
+    ],
+    "specs": {
+      "Медицинский парик": "заготовка под индивидуальную короткую стрижку. Возможна чёлка",
+      "Волосы": "натуральные донорские волосы",
+      "Материал": "сетка гипоаллергенная",
+      "Имитация кожи головы": "макушка",
+      "Наличие регулировки": "да",
+      "Длина волос": "20-25",
+      "Размеры в наличии": "S (53/33,5/34,5)",
+      "Цвета в наличии": "блонд"
+    }
+  },
+  {
+    "id": "model_strizhka_bob_korotkaya",
+    "productId": "368",
+    "title": "Модель стрижка «Боб» короткая",
+    "name": "Боб",
+    "length": "Короткая",
+    "price": 35000,
+    "url": "https://shop.velikan.info/catalog/item/model_strizhka_bob_korotkaya/",
+    "image": "assets/products/368-1.webp",
+    "images": [
+      "assets/products/368-1.webp",
+      "assets/products/368-2.webp",
+      "assets/products/368-3.webp",
+      "assets/products/368-4.webp"
+    ],
+    "sourceImages": [
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/742/74214410ae24971480eb3d9c74445e89/1-2.png",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/09b/09b9b78ab63352e0e34bcf2890934a72/1-1.png",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/fd6/fd6425ba314b7f0782fcf266d7ce2a0c/1-3.png",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/314/314d5e0d7dcd9959125b9d2d0eb56587/1-4.png"
+    ],
+    "specs": {
+      "Медицинский парик": "стрижка «Боб» короткие волосы",
+      "Волосы": "натуральные донорские волосы",
+      "Материал": "сетка гипоаллергенная",
+      "Имитация кожи головы": "макушка",
+      "Наличие регулировки": "да",
+      "Длина волос": "20-25",
+      "Размеры в наличии": "S (53/33,5/34,5)",
+      "Цвета в наличии": "темно-русый"
+    }
+  },
+  {
+    "id": "parik_meditsinskiy_2_1_1_1",
+    "productId": "364",
+    "title": "Модель «Фантазия и стиль» средняя длина",
+    "name": "Фантазия и стиль",
+    "length": "Средняя",
+    "price": 45000,
+    "url": "https://shop.velikan.info/catalog/item/parik_meditsinskiy_2_1_1_1/",
+    "image": "assets/products/364-1.webp",
+    "images": [
+      "assets/products/364-1.webp",
+      "assets/products/364-2.webp",
+      "assets/products/364-3.webp",
+      "assets/products/364-4.webp",
+      "assets/products/364-5.webp"
+    ],
+    "sourceImages": [
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/5c0/5c0879ba27d5f02dcdb27bbb2b2d0c40/2025-06-18%2014.42.07.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/183/183f8d833f712445b40a8f43dc73922d/2025-06-18%2014.41.31.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/911/9112c573312872957c894dd3b790dd38/2025-06-18%2014.40.40.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/b94/b94c90cab71521826709ac5a08e1a981/2025-06-18%2014.40.24.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/7c8/7c80ef615081a62b99d2c4854dd4556f/2025-06-18%2014.39.18.HEIC.jpeg"
+    ],
+    "specs": {
+      "Медицинский парик": "средняя длина",
+      "Волосы": "натуральные донорские волосы",
+      "Материал": "сетка гипоаллергенная",
+      "Имитация кожи головы": "пробор, макушка",
+      "Наличие регулировки": "да",
+      "Длина волос": "35-40",
+      "Размеры в наличии": "S (53/33,5/34,5)",
+      "Цвет": "Темно-русый (возможен индивидуальный подбор оттенка)"
+    }
+  },
+  {
+    "id": "parik_meditsinskiy_2_1_1",
+    "productId": "360",
+    "title": "Модель «Фантазия и стиль» длинные волосы",
+    "name": "Фантазия и стиль",
+    "length": "Длинная",
+    "price": 45000,
+    "url": "https://shop.velikan.info/catalog/item/parik_meditsinskiy_2_1_1/",
+    "image": "assets/products/360-1.webp",
+    "images": [
+      "assets/products/360-1.webp",
+      "assets/products/360-2.webp",
+      "assets/products/360-3.webp",
+      "assets/products/360-4.webp",
+      "assets/products/360-5.webp"
+    ],
+    "sourceImages": [
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/bc8/bc8db3cd0bc376babfc65188f226e6a6/2025-06-18%2014.34.20.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/9e2/9e29883a26e2688e3a30252ca354457a/2025-06-18%2014.33.33.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/6ab/6ab5f536befe52e0aa54307f82b27928/2025-06-18%2014.33.04.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/333/333fe68652a86fa9da24351a24becbb7/2025-06-18%2014.29.40.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/6d6/6d68413b3ddee09520b754e23b49d239/2025-06-18%2014.29.07.HEIC.jpeg"
+    ],
+    "specs": {
+      "Медицинский парик": "длинные волосы с челкой",
+      "Волосы": "натуральные донорские волосы",
+      "Материал": "сетка гипоаллергенная",
+      "Имитация кожи головы": "пробор, макушка",
+      "Наличие регулировки": "да",
+      "Длина волос": "40-45",
+      "Размеры в наличии": "S (53/33,5/34,5)"
+    }
+  },
+  {
+    "id": "parik_meditsinskiy_2_1",
+    "productId": "356",
+    "title": "Модель «Естественность» длинные волосы",
+    "name": "Естественность",
+    "length": "Длинная",
+    "price": 55000,
+    "url": "https://shop.velikan.info/catalog/item/parik_meditsinskiy_2_1/",
+    "image": "assets/products/356-1.webp",
+    "images": [
+      "assets/products/356-1.webp",
+      "assets/products/356-2.webp",
+      "assets/products/356-3.webp",
+      "assets/products/356-4.webp",
+      "assets/products/356-5.webp"
+    ],
+    "sourceImages": [
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/412/4127d7f1343fd4edceea56a9f149ac2f/2025-06-18%2014.26.38.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/bd6/bd6d5fdf60ae425ffe2227edb4482727/2025-06-18%2014.25.54.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/3c6/3c6f97a9cbbe4d3fe47824fd4f5ab42b/2025-06-18%2014.25.23.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/2fd/2fd6b98bb26b976625994f34e22b714e/2025-06-18%2014.24.33.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/17f/17ff9b1b770e47d6dfcf823a0cc5e886/2025-06-18%2014.22.08.HEIC.jpeg"
+    ],
+    "specs": {
+      "Медицинский парик": "длинные волосы, открытая линия лица",
+      "Волосы": "натуральные донорские волосы",
+      "Материал": "сетка гипоаллергенная",
+      "Имитация кожи головы": "пробор, макушка, виски, линия лица",
+      "Цвет": "Темно-русый (возможен индивидуальный подбор оттенка)",
+      "Наличие регулировки": "да",
+      "Длина волос": "40-45",
+      "Размеры в наличии": "S (53/33,5/34,5)",
+      "Цвета в наличии": "светло-русый",
+      "Основа": "Гипоаллергенная шелковая сетка."
+    }
+  },
+  {
+    "id": "parik_meditsinskiy_2",
+    "productId": "352",
+    "title": "Модель «Естественность» средняя длина",
+    "name": "Естественность",
+    "length": "Средняя",
+    "price": 45000,
+    "url": "https://shop.velikan.info/catalog/item/parik_meditsinskiy_2/",
+    "image": "assets/products/352-1.webp",
+    "images": [
+      "assets/products/352-1.webp",
+      "assets/products/352-2.webp",
+      "assets/products/352-3.webp",
+      "assets/products/352-4.webp",
+      "assets/products/352-5.webp"
+    ],
+    "sourceImages": [
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/7af/7afc0be73fe5d2f1a6eb36267ce75f84/2025-06-18%2014.15.09.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/ac5/ac5ca04ed3aa43da3192ac1994d31353/2025-06-18%2014.16.12.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/293/2932b247d48688fe4b8e5c7b39564825/2025-06-18%2014.17.38.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/b4a/b4a83bae124716950fb72944b3553c86/2025-06-18%2014.19.41.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/3c4/3c47734b484e4f010d6eaa54c2678ea2/2025-06-18%2014.15.34.HEIC.jpeg"
+    ],
+    "specs": {
+      "Медицинский парик": "средняя длина, с челкой",
+      "Волосы": "натуральные донорские волосы",
+      "Материал": "сетка гипоаллергенная",
+      "Имитация кожи головы": "пробор, макушка",
+      "Наличие регулировки": "да",
+      "Длина волос": "35-40",
+      "Размеры в наличии": "S (53/33,5/34,5)",
+      "Цвета в наличии": "темно-русый"
+    }
+  },
+  {
+    "id": "parik_meditsinskiy_1",
+    "productId": "348",
+    "title": "Модель «Естественность» средняя длина",
+    "name": "Естественность",
+    "length": "Средняя",
+    "price": 50000,
+    "url": "https://shop.velikan.info/catalog/item/parik_meditsinskiy_1/",
+    "image": "assets/products/348-1.webp",
+    "images": [
+      "assets/products/348-1.webp",
+      "assets/products/348-2.webp",
+      "assets/products/348-3.webp",
+      "assets/products/348-4.webp",
+      "assets/products/348-5.webp"
+    ],
+    "sourceImages": [
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/352/352bf399e6355dfda9db9a25b3470ad9/2025-06-18%2014.01.56.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/c78/c78415f8b8bb16ef1cd738baf1d767ae/2025-06-18%2014.00.45.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/f95/f95b4a71cb40a9459cde349c749bb1b6/2025-06-18%2013.59.31.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/748/748c3b573f32a1c9260ef249a429a3a7/2025-06-18%2013.57.06.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/42f/42fcf2a78270e5b420b083a394440935/2025-06-18%2013.56.29.HEIC.jpeg"
+    ],
+    "specs": {
+      "Медицинский парик": "средняя длина волос, открытая линия лица",
+      "Волосы": "натуральные донорские волосы",
+      "Материал": "сетка гипоаллергенная",
+      "Имитация кожи головы": "пробор, макушка, виски, линия лица",
+      "Наличие регулировки": "да",
+      "Длина волос": "35-40",
+      "Размеры в наличии": "S (53/33,5/34,5)",
+      "Цвета в наличии": "блонд"
+    }
+  },
+  {
+    "id": "parik_meditsinskiy",
+    "productId": "344",
+    "title": "Модель «Естественность» короткая стрижка",
+    "name": "Естественность",
+    "length": "Короткая",
+    "price": 45000,
+    "url": "https://shop.velikan.info/catalog/item/parik_meditsinskiy/",
+    "image": "assets/products/344-1.webp",
+    "images": [
+      "assets/products/344-1.webp",
+      "assets/products/344-2.webp",
+      "assets/products/344-3.webp",
+      "assets/products/344-4.webp",
+      "assets/products/344-5.webp"
+    ],
+    "sourceImages": [
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/5c6/5c605ad7289a1af9925215897d9edc38/2025-06-18%2013.39.31.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/21d/21d3533466a03f9b56fd138b205dd9e9/2025-06-18%2013.40.10.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/497/4979bc7613d2aae85292938f56f4fbaa/2025-06-18%2013.41.26.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/826/82668d71fea62a24ab01292be3134331/2025-06-18%2013.42.57.HEIC.jpeg",
+      "https://cdn-ru.bitrix24.ru/b16185742/iblock/f74/f74c434a44ca45f9a58676bbbf0ac198/2025-06-18%2013.38.32.HEIC.jpeg"
+    ],
+    "specs": {
+      "Модель": "«Естественность», короткая стрижка с челкой",
+      "Медицинский парик": "короткий с челкой",
+      "Волосы": "натуральные донорские волосы",
+      "Материал": "сетка гипоаллергенная",
+      "Имитация кожи головы": "пробор, макушка",
+      "Наличие регулировки": "да",
+      "Длина волос": "25-30",
+      "Размеры в наличии": "S (53/33,5/34,5)",
+      "Цвета в наличии": "темно-русый"
+    }
+  }
+]

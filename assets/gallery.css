@@ -1,0 +1,178 @@
+.lavka .lv-model { min-width: 0; color: #2d302a; }
+.lavka .lv-model[hidden],
+.lavka .lv-card-source,
+.lavka .lv-card-view[hidden],
+.lavka .lv-card-dialog:not([open]),
+.lavka .lv-card-dialog [hidden] { display: none; }
+.lavka .lv-card-portrait {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #efd8cb;
+}
+.lavka .lv-card-image-link,
+.lavka .lv-card-portrait img { display: block; width: 100%; height: 100%; }
+.lavka .lv-card-portrait img { object-fit: cover; transition: transform .35s ease-out; }
+.lavka .lv-card-view,
+.lavka .lv-card-close,
+.lavka .lv-card-pager button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #fff9ef;
+  color: #34372b;
+  font: 400 24px/1 Manrope, sans-serif;
+}
+.lavka .lv-card-view { position: absolute; bottom: 12px; right: 12px; }
+.lavka .lv-card-view svg { display: block; }
+.lavka .lv-card-meta,
+.lavka .lv-card-length {
+  color: #65584e;
+  font: 600 12px/1.5 Manrope, sans-serif;
+  letter-spacing: .02em;
+  margin: 16px 0 2px;
+}
+.lavka .lv-card-name {
+  margin: 0;
+  font: 600 clamp(27px, 2.4vw, 34px)/1.08 Cormorant, Georgia, serif;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.lavka .lv-card-link,
+.lavka .lv-card-link:visited {
+  color: inherit;
+  text-decoration: none;
+}
+.lavka .lv-card-price,
+.lavka .lv-card-dialog-price {
+  display: inline-block;
+  color: #632f3d;
+  font: 650 15px/1.5 Manrope, sans-serif;
+  margin-top: 8px;
+}
+.lavka .lv-model :focus-visible,
+.lavka .lv-card-dialog :focus-visible {
+  outline: 3px solid #6a3448;
+  outline-offset: 3px;
+}
+.lavka .lv-card-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(860px, calc(100% - 40px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fcf8f0;
+  color: #2d302a;
+}
+.lavka .lv-card-dialog::backdrop { background: rgb(33 30 26 / 70%); }
+.lavka .lv-card-panel {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  position: relative;
+}
+.lavka .lv-card-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+  font-size: 27px;
+}
+.lavka .lv-card-visual {
+  position: relative;
+  display: grid;
+  align-content: center;
+  overflow: hidden;
+  background: #e5d6c9;
+}
+.lavka .lv-card-large {
+  display: block;
+  width: 100%;
+  height: min(570px, 75dvh);
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.lavka .lv-card-pager {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  border-radius: 100px;
+  background: #fff9ef;
+  box-shadow: 0 2px 12px #3524211c;
+  color: #37392f;
+}
+.lavka .lv-card-pager button { background: transparent; font-size: 19px; }
+.lavka .lv-card-count { min-width: 40px; font: 650 12px/1 Manrope, sans-serif; text-align: center; }
+.lavka .lv-card-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 52px);
+}
+.lavka .lv-card-length { margin: 0 0 8px; }
+.lavka .lv-card-heading { margin: 0; font: 600 clamp(34px, 4vw, 50px)/.98 Cormorant, Georgia, serif; }
+.lavka .lv-card-dialog-price { display: block; margin: 14px 0 0; }
+.lavka .lv-card-characteristics {
+  display: grid;
+  margin: 24px 0;
+  font: 500 13px/1.5 Manrope, sans-serif;
+}
+.lavka .lv-card-characteristics > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-top: 1px solid #e1d9cf;
+}
+.lavka .lv-card-characteristics dt { font-weight: inherit; color: #685c53; }
+.lavka .lv-card-characteristics dd { margin: 0; }
+.lavka .lv-card-shop,
+.lavka .lv-card-shop:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  align-self: start;
+  padding: 14px 18px;
+  background: #293f38;
+  color: #fff9ef;
+  text-decoration: none;
+  font: 650 14px/1.4 Manrope, sans-serif;
+}
+@media (hover:hover) {
+  .lavka .lv-card-link:hover { text-decoration: underline; text-underline-offset: .14em; }
+  .lavka .lv-card-image-link:hover img { transform: scale(1.025); }
+  .lavka .lv-card-view:hover,
+  .lavka .lv-card-close:hover,
+  .lavka .lv-card-pager button:hover { background: #e7ddcf; }
+  .lavka .lv-card-shop:hover { background: #432b36; }
+}
+@media (max-width: 650px) {
+  .lavka .lv-card-dialog { width: min(420px, calc(100% - 20px)); max-height: calc(100dvh - 20px); }
+  .lavka .lv-card-panel { grid-template-columns: minmax(0, 1fr); }
+  .lavka .lv-card-large { height: min(350px, 43dvh); }
+  .lavka .lv-card-info { padding: 20px 22px 25px; }
+  .lavka .lv-card-characteristics { margin: 16px 0 20px; }
+  .lavka .lv-card-meta { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lavka .lv-card-portrait img { transition: none; }
+  .lavka .lv-card-image-link:hover img { transform: none; }
+}

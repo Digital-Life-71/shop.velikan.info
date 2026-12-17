@@ -1,0 +1,55 @@
+.lavka .lv-info {
+  width: min(1220px, calc(100% - 2 * clamp(22px, 5vw, 78px)));
+  margin-inline: auto;
+  padding-block: clamp(28px, 4vw, 58px) clamp(68px, 8vw, 128px);
+  color: var(--lv-ink, #362c30);
+  font-family: Manrope, Arial, sans-serif;
+}
+.lavka .lv-info .lvi-crumbs,
+.lavka .lv-info .lvi-actions {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.lavka .lv-info .lvi-crumbs {
+  color: #655c5d;
+  font-size: .84rem;
+  gap: 8px;
+}
+.lavka .lv-info a { color: inherit; }
+.lavka .lv-info a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.lavka .lv-info .lvi-heading { margin-block: clamp(36px, 6vw, 85px) clamp(32px, 5vw, 66px); }
+.lavka .lv-info h1, .lavka .lv-info h2 {
+  color: inherit;
+  font-family: Cormorant, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 0;
+}
+.lavka .lv-info h1 { font-size: clamp(3.25rem, 8vw, 7rem); line-height: .97; }
+.lavka .lv-info h2 { font-size: clamp(2rem, 3.4vw, 3.35rem); line-height: 1.02; }
+.lavka .lv-info p, .lavka .lv-info address { max-width: 62ch; margin: 15px 0 0; line-height: 1.65; font-style: normal; }
+.lavka .lv-info .lvi-heading p { font-size: clamp(1.04rem, 1.6vw, 1.32rem); }
+.lavka .lv-info .lvi-layout { display: grid; grid-template-columns: minmax(0, 1.33fr) minmax(0, .85fr); gap: clamp(30px, 7vw, 95px); align-items: start; }
+.lavka .lv-info .lvi-contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); }
+.lavka .lv-info .lvi-entry { padding-block: clamp(21px, 3vw, 39px); border-top: 1px solid #cbbfc1; }
+.lavka .lv-info .lvi-list { margin: 20px 0 0; }
+.lavka .lv-info .lvi-list div { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid #d7cccd; }
+.lavka .lv-info .lvi-list dd { font-weight: 700; margin: 0; white-space: nowrap; }
+.lavka .lv-info .lvi-note { color: #635b5d; font-size: .88rem; }
+.lavka .lv-info .lvi-panel { background: var(--lv-dark, #452d36); color: #fff8ee; padding: clamp(24px, 3.6vw, 55px); }
+.lavka .lv-info .lvi-panel > * { display: block; }
+.lavka .lv-info .lvi-phone { font-size: clamp(1.15rem, 2vw, 1.7rem); margin-top: 27px; font-weight: 700; text-decoration: none; }
+.lavka .lv-info .lvi-link { display: inline-block; width: fit-content; margin-top: 20px; font-weight: 650; text-decoration: underline; text-underline-offset: .3em; }
+.lavka .lv-info .lvi-phone:hover, .lavka .lv-info .lvi-crumbs a:hover { text-decoration: underline; }
+.lavka .lv-info .lvi-link span { display: inline-block; margin-left: .12em; }
+.lavka .lv-info .lvi-secondary { font-size: .9rem; }
+.lavka .lv-info .lvi-photo { margin: 0; }
+.lavka .lv-info .lvi-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; background: #eadfdb; }
+.lavka .lv-info .lvi-photo figcaption { margin-top: 10px; font-size: .86rem; color: #655c5d; }
+@media (max-width: 760px) {
+  .lavka .lv-info .lvi-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lavka .lv-info .lvi-about .lvi-photo { max-width: 420px; }
+}
