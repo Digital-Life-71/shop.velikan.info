@@ -69,7 +69,7 @@ def footer(base):
     <div><h2>Магазин</h2><a href="{base}catalog/index.html">Каталог моделей</a><a href="{base}dostavka/index.html">Доставка и оплата</a><a href="{account}">Личный кабинет</a></div>
     <div><h2>О проекте</h2><a href="{base}onas/index.html">О магазине</a><a href="https://velikan.info/">Организация «Великан»</a><a href="{order}">Заказать по меркам</a></div>
     <div><h2>Контакты</h2><a href="tel:+79219472363">+7 (921) 947-23-63</a><a href="mailto:shop@velikan.info">shop@velikan.info</a><a href="{base}kontakty/index.html">Адрес и связь</a></div>
-    </div><p class="lv-wrap lv-credit">Разработка сайта — <a href="https://dl71.ru/">Digital Life</a></p></footer>'''
+    </div><p class="lv-wrap lv-credit"><strong>Сделано <a href="https://dl71.ru/">DIGITAL LIFE</a> с&nbsp;❤️</strong></p></footer>'''
 
 def services():
     links = [('ruler','Парик по меркам','Индивидуальный подбор','#lv-fit'),('box','Доставка по России','Получение в пунктах СДЭК','dostavka/index.html'),('chat','Связаться с нами','Адрес и контакты магазина','kontakty/index.html')]
